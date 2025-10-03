@@ -2,16 +2,10 @@
   "countries": [
     {
       "id": "1",
-      "name": "colombia"
+      "name": "Colombia"
     }
   ],
-  "regions": [
-    {
-      "id": "1",
-      "name": "andina",
-      "countryId": "1"
-    }
-  ],
+  "regions": [],
   "cities": [],
   "companies": [
     {

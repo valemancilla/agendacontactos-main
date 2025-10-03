@@ -51,28 +51,17 @@ export class RegRegion extends HTMLElement {
             </div>
         `;
         this.querySelector("#btnNuevo").addEventListener("click", (e) => {
-            this.ctrlBtn(e.target.dataset.ed);
-            this.resetIdView();
+            window.ctrlBtn(e.target.dataset.ed);
+            window.resetIdView();
             this.disableFrm(false);
         })
         this.querySelector("#btnCancelar").addEventListener("click", (e) => {
-            this.ctrlBtn(e.target.dataset.ed);
-            this.resetIdView();
+            window.ctrlBtn(e.target.dataset.ed);
+            window.resetIdView();
             this.disableFrm(true);
         })
     }
 
-    resetIdView = () => {
-        window.resetIdView();
-    }
-
-    ctrlBtn = (e) => {
-        window.ctrlBtn(e);
-    }
-
-    enabledBtns = () => {
-        window.enabledBtns();
-    }
 
 
     saveData = () => {
@@ -105,7 +94,7 @@ export class RegRegion extends HTMLElement {
                             console.log('📊 StatusText:', response.statusText);
                             
                             if (response.ok) {
-                                this.resetIdView();
+                                window.resetIdView();
                                 this.disableFrm(true);
                                 this.ctrlBtn(document.querySelector('#btnNuevo').dataset.ed);
                                 // Disparar evento para actualizar listado
@@ -137,7 +126,7 @@ export class RegRegion extends HTMLElement {
                             console.log('Región guardada exitosamente:', responseData);
                             this.viewData(responseData.id);
                             this.disableFrm(true);
-                            this.ctrlBtn(e.target.dataset.ed);
+                            window.ctrlBtn(e.target.dataset.ed);
                             // Disparar evento para actualizar listado
                             window.dispatchEvent(new CustomEvent('regionSaved', { detail: responseData }));
                         })
@@ -153,19 +142,16 @@ export class RegRegion extends HTMLElement {
         })
     }
 
-    viewData = (id) => {
-        window.viewData(id);
-    }
 
     fillForm = (region) => {
         const frmRegistro = document.querySelector('#frmDataRegion');
         frmRegistro.elements['name'].value = region.name;
         frmRegistro.elements['countryId'].value = region.countryId || '';
-        this.viewData(region.id);
+        window.viewData(region.id);
         this.disableFrm(false);
         
         // Activar botones de edición (Guardar y Cancelar)
-        this.ctrlBtn(document.querySelector('#btnGuardar').dataset.ed);
+        window.ctrlBtn(document.querySelector('#btnGuardar').dataset.ed);
     }
 
     loadCountries = async () => {

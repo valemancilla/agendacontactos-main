@@ -70,28 +70,17 @@ export class RegCompany extends HTMLElement {
             </div>
         `;
         this.querySelector("#btnNuevo").addEventListener("click", (e) => {
-            this.ctrlBtn(e.target.dataset.ed);
-            this.resetIdView();
+            window.ctrlBtn(e.target.dataset.ed);
+            window.resetIdView();
             this.disableFrm(false);
         })
         this.querySelector("#btnCancelar").addEventListener("click", (e) => {
-            this.ctrlBtn(e.target.dataset.ed);
-            this.resetIdView();
+            window.ctrlBtn(e.target.dataset.ed);
+            window.resetIdView();
             this.disableFrm(true);
         })
     }
 
-    resetIdView = () => {
-        window.resetIdView();
-    }
-
-    ctrlBtn = (e) => {
-        window.ctrlBtn(e);
-    }
-
-    enabledBtns = () => {
-        window.enabledBtns();
-    }
 
 
     saveData = () => {
@@ -124,7 +113,7 @@ export class RegCompany extends HTMLElement {
                             console.log('📊 StatusText:', response.statusText);
                             
                             if (response.ok) {
-                                this.resetIdView();
+                                window.resetIdView();
                                 this.disableFrm(true);
                                 this.ctrlBtn(document.querySelector('#btnNuevo').dataset.ed);
                                 // Disparar evento para actualizar listado
@@ -156,7 +145,7 @@ export class RegCompany extends HTMLElement {
                             console.log('Empresa guardada exitosamente:', responseData);
                             this.viewData(responseData.id);
                             this.disableFrm(true);
-                            this.ctrlBtn(e.target.dataset.ed);
+                            window.ctrlBtn(e.target.dataset.ed);
                             // Disparar evento para actualizar listado
                             window.dispatchEvent(new CustomEvent('companySaved', { detail: responseData }));
                         })
@@ -172,9 +161,6 @@ export class RegCompany extends HTMLElement {
         })
     }
 
-    viewData = (id) => {
-        window.viewData(id);
-    }
 
     fillForm = (company) => {
         const frmRegistro = document.querySelector('#frmDataCompany');
@@ -183,11 +169,11 @@ export class RegCompany extends HTMLElement {
         frmRegistro.elements['address'].value = company.address;
         frmRegistro.elements['email'].value = company.email;
         frmRegistro.elements['countryId'].value = company.countryId || '';
-        this.viewData(company.id);
+        window.viewData(company.id);
         this.disableFrm(false);
         
         // Activar botones de edición (Guardar y Cancelar)
-        this.ctrlBtn(document.querySelector('#btnGuardar').dataset.ed);
+        window.ctrlBtn(document.querySelector('#btnGuardar').dataset.ed);
     }
 
     loadCountries = async () => {

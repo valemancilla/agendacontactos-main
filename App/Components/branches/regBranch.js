@@ -83,28 +83,17 @@ export class RegBranch extends HTMLElement {
             </div>
         `;
         this.querySelector("#btnNuevo").addEventListener("click", (e) => {
-            this.ctrlBtn(e.target.dataset.ed);
-            this.resetIdView();
+            window.ctrlBtn(e.target.dataset.ed);
+            window.resetIdView();
             this.disableFrm(false);
         })
         this.querySelector("#btnCancelar").addEventListener("click", (e) => {
-            this.ctrlBtn(e.target.dataset.ed);
-            this.resetIdView();
+            window.ctrlBtn(e.target.dataset.ed);
+            window.resetIdView();
             this.disableFrm(true);
         })
     }
 
-    resetIdView = () => {
-        window.resetIdView();
-    }
-
-    ctrlBtn = (e) => {
-        window.ctrlBtn(e);
-    }
-
-    enabledBtns = () => {
-        window.enabledBtns();
-    }
 
 
     saveData = () => {
@@ -167,7 +156,7 @@ export class RegBranch extends HTMLElement {
                             console.log('📊 StatusText:', response.statusText);
                             
                             if (response.ok) {
-                                this.resetIdView();
+                                window.resetIdView();
                                 this.disableFrm(true);
                                 this.ctrlBtn(document.querySelector('#btnNuevo').dataset.ed);
                                 // Disparar evento para actualizar listado
@@ -199,7 +188,7 @@ export class RegBranch extends HTMLElement {
                             console.log('Sucursal guardada exitosamente:', responseData);
                             this.viewData(responseData.id);
                             this.disableFrm(true);
-                            this.ctrlBtn(e.target.dataset.ed);
+                            window.ctrlBtn(e.target.dataset.ed);
                             // Disparar evento para actualizar listado
                             window.dispatchEvent(new CustomEvent('branchSaved', { detail: responseData }));
                         })
@@ -215,9 +204,6 @@ export class RegBranch extends HTMLElement {
         })
     }
 
-    viewData = (id) => {
-        window.viewData(id);
-    }
 
     fillForm = (branch) => {
         const frmRegistro = document.querySelector('#frmDataBranch');
@@ -228,11 +214,11 @@ export class RegBranch extends HTMLElement {
         frmRegistro.elements['email'].value = branch.email;
         frmRegistro.elements['countryId'].value = branch.countryId || '';
         frmRegistro.elements['companyId'].value = branch.companyId || '';
-        this.viewData(branch.id);
+        window.viewData(branch.id);
         this.disableFrm(false);
         
         // Activar botones de edición (Guardar y Cancelar)
-        this.ctrlBtn(document.querySelector('#btnGuardar').dataset.ed);
+        window.ctrlBtn(document.querySelector('#btnGuardar').dataset.ed);
     }
 
     loadCountries = async () => {

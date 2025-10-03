@@ -1,0 +1,27 @@
+{
+  "countries": [
+    {
+      "id": "1",
+      "name": "colombia"
+    }
+  ],
+  "regions": [
+    {
+      "id": "1",
+      "name": "andina",
+      "countryId": "1"
+    }
+  ],
+  "cities": [],
+  "companies": [
+    {
+      "id": "1",
+      "name": "nose",
+      "UKNiu": "werewr",
+      "address": "erewer",
+      "email": "werwerer",
+      "countryId": null
+    }
+  ],
+  "branches": []
+}
